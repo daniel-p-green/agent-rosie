@@ -33,6 +33,8 @@ Clarify or infer the maintenance scope:
 
 When the user asks to create or update an actual scheduled automation, use the available automation tools for the platform. When no automation tool is available, produce a ready-to-paste schedule specification and note that it was not installed.
 
+Use `templates/automation-prompt.md` when drafting a recurring maintenance task.
+
 ### 2. Inventory Current State
 
 Build a compact map before editing:
@@ -45,6 +47,7 @@ Build a compact map before editing:
 - Known recent failures, warnings, auth prompts, or stale references.
 
 Use `references/platform-checks.md` for platform-specific places to inspect.
+Use `references/audit-modes.md` when the user asks for a deeper audit, post-failure review, or pre-demo/public-artifact check.
 
 ### 3. Update Instructions And Memory
 
@@ -109,4 +112,9 @@ Keep the log short enough to be useful. Use `templates/maintenance-log.md` when 
 
 - `references/weekly-runbook.md` - Thirty-minute maintenance sequence and success criteria.
 - `references/platform-checks.md` - Cross-platform inspection points for Codex, Claude Code, ChatGPT, scheduled tasks, MCP, and connectors.
+- `references/audit-modes.md` - Weekly, monthly, post-failure, and pre-demo audit modes.
 - `templates/maintenance-log.md` - Reusable maintenance log template.
+- `templates/automation-prompt.md` - Ready-to-adapt scheduled automation prompt.
+- `templates/rcd.md` - Role Context Document template.
+- `examples/` - Example maintenance logs for Codex, Claude Code, and ChatGPT.
+- `scripts/doctor.sh` - Lightweight package validation for this skill repo.

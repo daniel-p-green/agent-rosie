@@ -33,6 +33,40 @@ After enough Codex threads, Claude Code sessions, ChatGPT projects, scheduled ta
 - **Connectors and apps**: GitHub, Google Drive, Gmail, Calendar, Slack, browser tools, Zoom, MCP servers, and similar integrations.
 - **Role Context Documents**: role, audience, current projects, privacy boundaries, public claims, and operating preferences.
 
+## Quickstart
+
+Clone the repo:
+
+```bash
+git clone https://github.com/daniel-p-green/agent-rosie.git
+cd agent-rosie
+```
+
+Run the local package check:
+
+```bash
+./scripts/doctor.sh
+```
+
+Install it as a Codex skill:
+
+```bash
+mkdir -p ~/.codex/skills
+cp -R . ~/.codex/skills/agent-rosie
+```
+
+Then ask the agent:
+
+```text
+Run $agent-rosie on my Codex, Claude Code, scheduled tasks, and connectors.
+```
+
+For a first pass, start with:
+
+```text
+Run a 30-minute $agent-rosie weekly maintenance pass. Use minimal safe connector checks, avoid private payloads, and end with a maintenance log.
+```
+
 ## The Maintenance Loop
 
 The default pass is deliberately short:
@@ -47,6 +81,15 @@ The default pass is deliberately short:
 | 28-30 min | Closeout | A short maintenance log records changes, verification, skipped items, and next actions. |
 
 The bias is toward verified, small improvements. A good weekly pass might only fix one stale instruction and discover one connector that needs reauth. That is still a win.
+
+## Audit Modes
+
+The default mode is weekly maintenance, but the repo also includes deeper modes in [`references/audit-modes.md`](references/audit-modes.md):
+
+- **Weekly maintenance**: the normal 30-minute Friday pass.
+- **Monthly deep audit**: a fuller review of instruction hierarchy, connector inventory, scheduled tasks, and RCD drift.
+- **Post-failure review**: a targeted pass after an agent failure, stale output, missing connector, or silent fallback.
+- **Pre-demo or public-artifact audit**: a privacy and claim-boundary check before something gets shown publicly.
 
 ## Install
 
@@ -90,6 +133,8 @@ Review my RCD and scheduled agent prompts. Fail loud on anything that needs reau
 Schedule weekly agent maintenance for Friday afternoon and make the task check connectors before it claims success.
 ```
 
+For platforms that support scheduled automations, start from [`templates/automation-prompt.md`](templates/automation-prompt.md).
+
 ## What A Good Run Produces
 
 A useful `$agent-rosie` pass should end with a short maintenance log, not a vague reassurance.
@@ -129,12 +174,45 @@ Timebox: 30 minutes
 agent-rosie/
   README.md
   SKILL.md
+  LICENSE
+  examples/
+    chatgpt-maintenance-log.md
+    claude-code-maintenance-log.md
+    codex-maintenance-log.md
   references/
+    audit-modes.md
     platform-checks.md
     weekly-runbook.md
+  scripts/
+    doctor.sh
   templates/
+    automation-prompt.md
     maintenance-log.md
+    rcd.md
 ```
+
+## Templates And Examples
+
+- [`templates/maintenance-log.md`](templates/maintenance-log.md) gives each pass a concrete receipt: scope, changes, connector status, scheduled task status, skipped items, and next actions.
+- [`templates/automation-prompt.md`](templates/automation-prompt.md) is a ready-to-adapt weekly scheduled-task prompt.
+- [`templates/rcd.md`](templates/rcd.md) is a practical Role Context Document schema.
+- [`examples/codex-maintenance-log.md`](examples/codex-maintenance-log.md), [`examples/claude-code-maintenance-log.md`](examples/claude-code-maintenance-log.md), and [`examples/chatgpt-maintenance-log.md`](examples/chatgpt-maintenance-log.md) show what good outputs look like across platforms.
+
+## Local Checks
+
+Run:
+
+```bash
+./scripts/doctor.sh
+```
+
+The doctor script checks:
+
+- Required files.
+- `SKILL.md` frontmatter and trigger phrases.
+- Relative Markdown links.
+- Obvious leftover cleanup markers.
+- Git whitespace issues when run inside a git repo.
 
 ## Design Principles
 
@@ -163,13 +241,18 @@ It is a maintenance workflow packaged as a skill: structured enough to repeat, l
 ## Files
 
 - [`SKILL.md`](SKILL.md) - Trigger metadata and core workflow.
+- [`references/audit-modes.md`](references/audit-modes.md) - Weekly, monthly, post-failure, and pre-demo audit modes.
 - [`references/weekly-runbook.md`](references/weekly-runbook.md) - Thirty-minute maintenance sequence.
 - [`references/platform-checks.md`](references/platform-checks.md) - Cross-platform inspection and connector verification notes.
 - [`templates/maintenance-log.md`](templates/maintenance-log.md) - Reusable weekly log template.
+- [`templates/automation-prompt.md`](templates/automation-prompt.md) - Prompt template for scheduled maintenance.
+- [`templates/rcd.md`](templates/rcd.md) - Role Context Document template.
+- [`examples/`](examples) - Example maintenance logs.
+- [`scripts/doctor.sh`](scripts/doctor.sh) - Lightweight package validation.
 
 ## Status
 
-Early public version. The workflow is intentionally plain Markdown and should be adapted to each agent platform's skill or instruction system.
+Early public version. The workflow is intentionally plain Markdown and should be adapted to each agent platform's skill or instruction system. The included examples and doctor script are meant to make the package easier to evaluate, not to imply that every connector or platform has been exhaustively tested.
 
 ## License
 
